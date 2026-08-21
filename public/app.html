@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Abierta</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>🎾 Cancha Abierta</h1>
+      <div class="who">
+        <div id="whoName"></div>
+        <button class="link" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabOpen" class="active">Canchas abiertas</button>
+      <button id="tabMine">Mis inscripciones</button>
+    </div>
+
+    <div id="adminLinkWrap" style="display:none; margin-bottom: 12px;">
+      <button class="secondary" id="adminLink" type="button">Panel de administración →</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <div id="openView">
+      <div id="eventsList"></div>
+      <div class="footer-actions">
+        <button id="confirmBtn" disabled>Confirmar inscripción</button>
+      </div>
+    </div>
+
+    <div id="mineView" style="display:none;">
+      <div id="mineList"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

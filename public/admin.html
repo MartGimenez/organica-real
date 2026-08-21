@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Abierta - Administración</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>⚙️ Administración</h1>
+      <button class="link" id="backLink">← Volver</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Nueva cancha abierta</h3>
+      <form id="createForm">
+        <div class="row">
+          <div class="field">
+            <label for="dayLabel">Día</label>
+            <input id="dayLabel" placeholder="MIERCOLES 19/8" required />
+          </div>
+          <div class="field">
+            <label for="title">Tipo</label>
+            <input id="title" placeholder="CANCHA ABIERTA MIXTA" required />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="courts">Canchas / categorías</label>
+            <input id="courts" placeholder="C6/C7/C8 - D6/D7/D8" />
+          </div>
+          <div class="field">
+            <label for="category">Aclaración</label>
+            <input id="category" placeholder="Todas las categorías" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="timeRange">Horario</label>
+            <input id="timeRange" placeholder="15 a 18" required />
+          </div>
+          <div class="field">
+            <label for="cuposTotal">Cupos</label>
+            <input id="cuposTotal" type="number" min="1" required />
+          </div>
+          <div class="field">
+            <label for="price">Valor ($)</label>
+            <input id="price" type="number" min="0" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notas (opcional)</label>
+          <textarea id="notes" rows="2" placeholder="Aclaraciones para los jugadores"></textarea>
+        </div>
+        <button type="submit">Crear cancha abierta</button>
+      </form>
+    </div>
+
+    <h3>Canchas abiertas publicadas</h3>
+    <div id="eventsList"></div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

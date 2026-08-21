@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Abierta - Ingresar</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎾 Cancha Abierta</h1>
+    <p class="subtitle">Anotate a las canchas abiertas del club.</p>
+
+    <div class="tabs">
+      <button id="tabLogin" class="active">Ingresar</button>
+      <button id="tabRegister">Crear cuenta</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <form id="loginForm" class="card">
+      <div class="field">
+        <label for="loginUsername">Usuario</label>
+        <input id="loginUsername" name="username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <form id="registerForm" class="card" style="display:none;">
+      <div class="field">
+        <label for="regName">Nombre y apellido</label>
+        <input id="regName" name="name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="regUsername">Usuario</label>
+        <input id="regUsername" name="username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="regPassword">Contraseña</label>
+        <input id="regPassword" name="password" type="password" autocomplete="new-password" required />
+      </div>
+      <button type="submit">Crear cuenta y entrar</button>
+    </form>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>
