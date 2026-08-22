@@ -7,6 +7,13 @@ const { loadUser } = require('./middleware');
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
 const signupRoutes = require('./routes/signups');
+const courtRoutes = require('./routes/courts');
+const reservationRoutes = require('./routes/reservations');
+const memberRoutes = require('./routes/members');
+const planRoutes = require('./routes/plans');
+const couponRoutes = require('./routes/coupons');
+const productRoutes = require('./routes/products');
+const saleRoutes = require('./routes/sales');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -34,6 +41,13 @@ app.use(loadUser);
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/signups', signupRoutes);
+app.use('/api/courts', courtRoutes);
+app.use('/api/reservations', reservationRoutes);
+app.use('/api/members', memberRoutes);
+app.use('/api/plans', planRoutes);
+app.use('/api/coupons', couponRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/sales', saleRoutes);
 
 app.get('/app.html', (req, res, next) => {
   if (!req.user) return res.redirect('/index.html');
