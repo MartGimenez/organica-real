@@ -1,75 +1,96 @@
-<header>
+# 🎾 Cancha Abierta
 
-<!--
-  <<< Author notes: Course header >>>
-  Include a 1280×640 image, course title in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Add your open source license, GitHub uses MIT license.
--->
+App web de gestión para el club: los jugadores se anotan a canchas abiertas y clases, reservan cancha, y gestionan su membresía; el club administra todo eso más socios y la barra, desde un mismo panel.
 
-# Introduction to GitHub
+## Qué hace
 
-_Get started using GitHub in less than an hour._
+**Para el jugador:**
 
-</header>
+- **Login / registro de usuario**: cada jugador crea su cuenta (usuario + contraseña) y entra con ella.
+- **Canchas abiertas**: igual que el formulario actual, cada fila muestra día, horario, canchas/categoría, cupos disponibles y valor. El jugador tilda las que le interesan y confirma la inscripción.
+- **Clases**: mismo mecanismo que canchas abiertas, con profe y cupo propio.
+- **Reservar cancha**: elige cancha y fecha, ve los horarios libres (turnos fijos de 90 minutos) y reserva o cancela.
+- **Mis actividades**: ve y cancela sus inscripciones a canchas abiertas/clases y sus reservas de cancha.
+- **Membresía**: ve su plan y vencimiento, activa un plan disponible, y puede canjear cupones por código.
+- **Mi perfil**: carga teléfono, DNI, fecha de nacimiento y vencimiento de la ficha médica.
 
-<!--
-  <<< Author notes: Step 1 >>>
-  Choose 3-5 steps for your course.
-  The first step is always the hardest, so pick something easy!
-  Link to docs.github.com for further explanations.
-  Encourage users to open new tabs for steps!
--->
+**Para la administración** (panel con seis secciones):
 
-## Step 1: Create a branch
+- **Sesiones**: crear canchas abiertas o clases (día, horario, cupos, valor, profe, notas), cerrarlas/reabrirlas, ver quién se anotó, eliminarlas.
+- **Canchas**: alta/baja de canchas del club y vista de todas las reservas de un día, con opción de cancelarlas.
+- **Socios**: listado de todos los usuarios con su estado de membresía y de ficha médica (vigente / por vencer / vencida), editable desde ahí (teléfono, DNI, vencimientos, notas internas).
+- **Membresías**: alta de planes (nombre, precio, duración) que después los socios activan desde su perfil.
+- **Cupones**: alta de cupones de descuento (% o monto fijo, con tope de usos y vencimiento) y ver cuántas veces se usó cada uno.
+- **Barra**: catálogo de productos con stock, y una caja simple para registrar ventas (descuenta stock, calcula total, guarda medio de pago).
 
-_Welcome to "Introduction to GitHub"! :wave:_
+El primer usuario que se registra queda como administrador automáticamente. También podés definir usuarios admin adicionales con la variable de entorno `ADMIN_USERNAMES`.
 
-**What is GitHub?**: GitHub is a collaboration platform that uses _[Git](https://docs.github.com/get-started/quickstart/github-glossary#git)_ for versioning. GitHub is a popular place to share and contribute to [open-source](https://docs.github.com/get-started/quickstart/github-glossary#open-source) software.
-<br>:tv: [Video: What is GitHub?](https://www.youtube.com/watch?v=pBy1zgt0XPc)
+> **Cobros automáticos / débitos recurrentes** todavía no están conectados: la activación de membresías y el registro de ventas en la barra son manuales (se cobra por caja/transferencia y se carga en el sistema), a la espera de definir qué pasarela de pago usar (por ejemplo Mercado Pago).
 
-**What is a repository?**: A _[repository](https://docs.github.com/get-started/quickstart/github-glossary#repository)_ is a project containing files and folders. A repository tracks versions of files and folders. For more information, see "[About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)" from GitHub Docs.
+## Stack
 
-**What is a branch?**: A _[branch](https://docs.github.com/en/get-started/quickstart/github-glossary#branch)_ is a parallel version of your repository. By default, your repository has one branch named `main` and it is considered to be the definitive branch. Creating additional branches allows you to copy the `main` branch of your repository and safely make any changes without disrupting the main project. Many people use branches to work on specific features without affecting any other parts of the project.
+- Backend: Node.js + Express
+- Base de datos: SQLite (archivo local, vía `better-sqlite3`), no requiere ningún servicio externo
+- Sesiones: `express-session` con almacenamiento en SQLite (persisten aunque se reinicie el servidor)
+- Frontend: HTML + CSS + JavaScript simple (sin frameworks), pensado mobile-first
 
-Branches allow you to separate your work from the `main` branch. In other words, everyone's work is safe while you contribute. For more information, see "[About branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches)".
+## Cómo correrlo localmente
 
-**What is a profile README?**: A _[profile README](https://docs.github.com/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme)_ is essentially an "About me" section on your GitHub profile where you can share information about yourself with the community on GitHub.com. GitHub shows your profile README at the top of your profile page. For more information, see "[Managing your profile README](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme)".
+Requisitos: [Node.js](https://nodejs.org) 18 o superior.
 
-![profile-readme-example](/images/profile-readme-example.png)
+```bash
+npm install
+npm start
+```
 
-### :keyboard: Activity: Your first branch
+La app queda disponible en `http://localhost:3000`.
 
-1. Open a new browser tab and navigate to your newly made repository. Then, work on the steps in your second tab while you read the instructions in this tab.
-2. Navigate to the **< > Code** tab in the header menu of your repository.
+Variables de entorno opcionales (ver `.env.example`): `PORT`, `SESSION_SECRET`, `ADMIN_USERNAMES`, `NODE_ENV`. Configuralas en tu shell o en el panel de tu hosting; el proyecto no depende de un archivo `.env` para funcionar (usa valores por defecto en desarrollo).
 
-   ![code-tab](/images/code-tab.png)
+## Deploy
 
-3. Click on the **main** branch drop-down.
+Al ser un proyecto Node.js estándar con una base SQLite en disco, funciona en cualquier hosting que dé un filesystem persistente para la carpeta `data/`, por ejemplo:
 
-   ![main-branch-dropdown](/images/main-branch-dropdown.png)
+- [Railway](https://railway.app)
+- [Render](https://render.com) (con un *persistent disk* montado en `data/`)
+- Un VPS propio corriendo `npm start` detrás de `pm2` o `systemd`
 
-4. In the field, name your branch `my-first-branch`. In this case, the name must be `my-first-branch` to trigger the course workflow.
-5. Click **Create branch: my-first-branch** to create your branch.
+Pasos generales:
 
-   ![create-branch-button](/images/create-branch-button.png)
+1. Subí el repo al servicio elegido.
+2. Definí `SESSION_SECRET` con un valor propio y `NODE_ENV=production`.
+3. Asegurate de que la carpeta `data/` persista entre despliegues (ahí vive la base SQLite con usuarios, sesiones, canchas, reservas, socios, membresías, cupones y productos).
+4. Comando de arranque: `npm start`.
 
-   The branch will automatically switch to the one you have just created.
-   The **main** branch drop-down bar will reflect your new branch and display the new branch name.
+## Estructura del proyecto
 
-6. Wait about 20 seconds then refresh this page (the one you're following instructions from). [GitHub Actions](https://docs.github.com/en/actions) will automatically update to the next step.
+```
+server/
+  index.js          # servidor Express, sesiones, rutas estáticas
+  db.js             # conexión SQLite y esquema de tablas
+  middleware.js     # auth (requireAuth / requireAdmin)
+  routes/
+    auth.js         # registro, login, logout, usuario actual, editar mi perfil
+    events.js       # CRUD de canchas abiertas / clases (admin) + listado
+    signups.js      # inscripción / cancelación de jugadores a sesiones
+    courts.js       # CRUD de canchas del club
+    reservations.js # turnos disponibles, reservar/cancelar cancha
+    members.js      # listado y edición de socios (admin)
+    plans.js        # CRUD de planes de membresía + activación por el jugador
+    coupons.js       # CRUD de cupones + canje
+    products.js      # CRUD de productos de la barra
+    sales.js         # registrar venta (caja) + log de ventas
+public/
+  index.html        # login / registro
+  app.html          # canchas abiertas, clases, reservas, mis actividades, membresía, perfil
+  admin.html        # panel de administración (6 secciones)
+  css/style.css      # identidad de marca (verde + dorado)
+  js/                # lógica de cada pantalla
+```
 
-<footer>
+## Próximos pasos posibles
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
-
----
-
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/introduction-to-github) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
-
-&copy; 2024 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
-</footer>
+- Conectar una pasarela de pago (Mercado Pago u otra) para cobros automáticos de membresías y ventas de barra.
+- Notificaciones (WhatsApp/email) cuando se abre una nueva cancha, se libera un cupo, o vence la ficha médica.
+- Recordatorio automático antes del horario del partido o la clase.
+- Exportar listados (anotados, ventas, socios) a PDF/Excel desde el panel de admin.

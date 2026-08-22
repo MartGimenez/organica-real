@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Abierta</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e2a1f%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2211%22 fill=%22none%22 stroke=%22%23e3a63e%22 stroke-width=%222%22/%3E%3Cpath d=%22M8 12c4 3 12 3 16 0M8 20c4-3 12-3 16 0%22 stroke=%22%23e3a63e%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>🎾 Cancha Abierta</h1>
+      <div class="who">
+        <div id="whoName"></div>
+        <button class="link" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="tabs-scroll">
+      <div class="tabs">
+        <button data-tab="open" class="active">Canchas abiertas</button>
+        <button data-tab="classes">Clases</button>
+        <button data-tab="reserve">Reservar cancha</button>
+        <button data-tab="mine">Mis actividades</button>
+        <button data-tab="membership">Membresía</button>
+        <button data-tab="profile">Mi perfil</button>
+      </div>
+    </div>
+
+    <div id="adminLinkWrap" style="display:none; margin-bottom: 12px;">
+      <button class="secondary" id="adminLink" type="button">Panel de administración →</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <!-- Canchas abiertas -->
+    <div id="view-open" class="view">
+      <div id="eventsList"></div>
+      <div class="footer-actions">
+        <button id="confirmBtn" disabled>Confirmar inscripción</button>
+      </div>
+    </div>
+
+    <!-- Clases -->
+    <div id="view-classes" class="view" style="display:none;">
+      <div id="classesList"></div>
+      <div class="footer-actions">
+        <button id="confirmClassBtn" disabled>Confirmar inscripción</button>
+      </div>
+    </div>
+
+    <!-- Reservar cancha -->
+    <div id="view-reserve" class="view" style="display:none;">
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label for="reserveCourt">Cancha</label>
+            <select id="reserveCourt"></select>
+          </div>
+          <div class="field">
+            <label for="reserveDate">Fecha</label>
+            <input type="date" id="reserveDate" />
+          </div>
+        </div>
+      </div>
+      <div id="slotsList"></div>
+    </div>
+
+    <!-- Mis actividades -->
+    <div id="view-mine" class="view" style="display:none;">
+      <p class="subtitle" style="margin-top:0;">Canchas abiertas y clases</p>
+      <div id="mineList"></div>
+      <p class="subtitle">Reservas de cancha</p>
+      <div id="mineReservationsList"></div>
+    </div>
+
+    <!-- Membresía -->
+    <div id="view-membership" class="view" style="display:none;">
+      <div class="card" id="currentMembershipCard"></div>
+      <p class="subtitle" style="margin-top:0;">Planes disponibles</p>
+      <div id="plansList"></div>
+      <p class="subtitle">Tengo un cupón</p>
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label for="couponCode">Código</label>
+            <input id="couponCode" placeholder="BIENVENIDA10" style="text-transform:uppercase;" />
+          </div>
+        </div>
+        <button class="secondary" id="redeemCouponBtn" type="button">Canjear cupón</button>
+      </div>
+    </div>
+
+    <!-- Mi perfil -->
+    <div id="view-profile" class="view" style="display:none;">
+      <div class="card">
+        <div class="field">
+          <label for="profilePhone">Teléfono</label>
+          <input id="profilePhone" placeholder="11 2233-4455" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="profileDni">DNI</label>
+            <input id="profileDni" placeholder="30123456" />
+          </div>
+          <div class="field">
+            <label for="profileBirth">Fecha de nacimiento</label>
+            <input type="date" id="profileBirth" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="profileMedical">Vencimiento de ficha médica</label>
+          <input type="date" id="profileMedical" />
+        </div>
+        <button id="saveProfileBtn" type="button">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

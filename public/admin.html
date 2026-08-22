@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancha Abierta - Administración</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e2a1f%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2211%22 fill=%22none%22 stroke=%22%23e3a63e%22 stroke-width=%222%22/%3E%3Cpath d=%22M8 12c4 3 12 3 16 0M8 20c4-3 12-3 16 0%22 stroke=%22%23e3a63e%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>⚙️ Administración</h1>
+      <button class="link" id="backLink">← Volver</button>
+    </div>
+
+    <div class="tabs-scroll">
+      <div class="tabs">
+        <button data-section="sessions" class="active">Sesiones</button>
+        <button data-section="courts">Canchas</button>
+        <button data-section="members">Socios</button>
+        <button data-section="plans">Membresías</button>
+        <button data-section="coupons">Cupones</button>
+        <button data-section="bar">Barra</button>
+      </div>
+    </div>
+
+    <div id="msg"></div>
+
+    <!-- SESIONES (cancha abierta / clase) -->
+    <div id="section-sessions" class="section">
+      <div class="card">
+        <h3 style="margin-top:0;">Nueva sesión</h3>
+        <form id="createForm">
+          <div class="field">
+            <label for="sessType">Tipo</label>
+            <select id="sessType">
+              <option value="cancha_abierta">Cancha abierta</option>
+              <option value="clase">Clase</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="dayLabel">Día</label>
+              <input id="dayLabel" placeholder="MIERCOLES 19/8" required />
+            </div>
+            <div class="field">
+              <label for="title">Título</label>
+              <input id="title" placeholder="CANCHA ABIERTA MIXTA" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="courts">Canchas / categorías</label>
+              <input id="courts" placeholder="C6/C7/C8 - D6/D7/D8" />
+            </div>
+            <div class="field" id="instructorField" style="display:none;">
+              <label for="instructor">Profe</label>
+              <input id="instructor" placeholder="Prof. Diego" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="timeRange">Horario</label>
+              <input id="timeRange" placeholder="15 a 18" required />
+            </div>
+            <div class="field">
+              <label for="cuposTotal">Cupos</label>
+              <input id="cuposTotal" type="number" min="1" required />
+            </div>
+            <div class="field">
+              <label for="price">Valor ($)</label>
+              <input id="price" type="number" min="0" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Notas (opcional)</label>
+            <textarea id="notes" rows="2" placeholder="Aclaraciones para los jugadores"></textarea>
+          </div>
+          <button type="submit">Crear sesión</button>
+        </form>
+      </div>
+      <h3>Publicadas</h3>
+      <div id="sessionsList"></div>
+    </div>
+
+    <!-- CANCHAS -->
+    <div id="section-courts" class="section" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;">Nueva cancha</h3>
+        <form id="courtForm">
+          <div class="row">
+            <div class="field">
+              <label for="courtName">Nombre</label>
+              <input id="courtName" placeholder="Cancha 3" required />
+            </div>
+            <div class="field">
+              <label for="courtCategory">Tipo</label>
+              <input id="courtCategory" placeholder="Cristal / Panorámica" />
+            </div>
+          </div>
+          <button type="submit">Agregar cancha</button>
+        </form>
+      </div>
+      <h3>Canchas del club</h3>
+      <div id="courtsList"></div>
+      <h3>Reservas del día</h3>
+      <div class="card">
+        <div class="field">
+          <label for="reservationsDate">Fecha</label>
+          <input type="date" id="reservationsDate" />
+        </div>
+      </div>
+      <div id="reservationsList"></div>
+    </div>
+
+    <!-- SOCIOS -->
+    <div id="section-members" class="section" style="display:none;">
+      <div id="membersList"></div>
+    </div>
+
+    <!-- MEMBRESÍAS -->
+    <div id="section-plans" class="section" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;">Nuevo plan</h3>
+        <form id="planForm">
+          <div class="row">
+            <div class="field">
+              <label for="planName">Nombre</label>
+              <input id="planName" placeholder="Gold" required />
+            </div>
+            <div class="field">
+              <label for="planPrice">Precio ($)</label>
+              <input id="planPrice" type="number" min="0" required />
+            </div>
+            <div class="field">
+              <label for="planDuration">Duración (días)</label>
+              <input id="planDuration" type="number" min="1" value="30" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="planDescription">Descripción</label>
+            <textarea id="planDescription" rows="2" placeholder="Beneficios del plan"></textarea>
+          </div>
+          <button type="submit">Crear plan</button>
+        </form>
+      </div>
+      <h3>Planes publicados</h3>
+      <div id="plansAdminList"></div>
+    </div>
+
+    <!-- CUPONES -->
+    <div id="section-coupons" class="section" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;">Nuevo cupón</h3>
+        <form id="couponForm">
+          <div class="row">
+            <div class="field">
+              <label for="couponCodeInput">Código</label>
+              <input id="couponCodeInput" placeholder="BIENVENIDA10" required style="text-transform:uppercase;" />
+            </div>
+            <div class="field">
+              <label for="couponType">Tipo</label>
+              <select id="couponType">
+                <option value="percent">Porcentaje</option>
+                <option value="fixed">Monto fijo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="couponValue">Valor</label>
+              <input id="couponValue" type="number" min="1" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="couponMaxUses">Usos máximos (opcional)</label>
+              <input id="couponMaxUses" type="number" min="1" />
+            </div>
+            <div class="field">
+              <label for="couponValidUntil">Vence el (opcional)</label>
+              <input type="date" id="couponValidUntil" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="couponDescription">Descripción (opcional)</label>
+            <input id="couponDescription" placeholder="Para socios nuevos" />
+          </div>
+          <button type="submit">Crear cupón</button>
+        </form>
+      </div>
+      <h3>Cupones</h3>
+      <div id="couponsList"></div>
+    </div>
+
+    <!-- BARRA -->
+    <div id="section-bar" class="section" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;">Nuevo producto</h3>
+        <form id="productForm">
+          <div class="row">
+            <div class="field">
+              <label for="productName">Nombre</label>
+              <input id="productName" placeholder="Agua 500ml" required />
+            </div>
+            <div class="field">
+              <label for="productCategory">Categoría</label>
+              <input id="productCategory" placeholder="Bebidas" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="productPrice">Precio ($)</label>
+              <input id="productPrice" type="number" min="0" required />
+            </div>
+            <div class="field">
+              <label for="productStock">Stock</label>
+              <input id="productStock" type="number" min="0" value="0" />
+            </div>
+          </div>
+          <button type="submit">Agregar producto</button>
+        </form>
+      </div>
+
+      <h3>Registrar venta (caja)</h3>
+      <div class="card">
+        <div id="saleItems"></div>
+        <button type="button" class="secondary" id="addSaleItemBtn" style="margin-top:4px;">+ Agregar producto a la venta</button>
+        <div class="field" style="margin-top:14px;">
+          <label for="paymentMethod">Medio de pago</label>
+          <select id="paymentMethod">
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="cuenta_corriente">Cuenta corriente del socio</option>
+          </select>
+        </div>
+        <div class="event-title" id="saleTotal" style="margin-top:8px;">Total: $ 0</div>
+        <button type="button" id="registerSaleBtn" style="margin-top:12px;">Registrar venta</button>
+      </div>
+
+      <h3>Productos</h3>
+      <div id="productsList"></div>
+
+      <h3>Últimas ventas</h3>
+      <div id="salesList"></div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
